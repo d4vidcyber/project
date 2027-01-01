@@ -78,17 +78,19 @@ def connect():
 def close():
     server.shutdown(socket.SHUT_RDWR)
     server.close()
-    print("closed")
+    print("Shutdown Successful")
 
 
 def cli():
     print("""
+    ====================================
     [1] Start Server
     [2] View Connected Clients
     [3] Broadcasted Messages
     [4] Server Information
     [5] Shutdown Server
     [0] Exit
+    ====================================
     """)
 
     user_in = int(input("Enter option: "))
@@ -103,10 +105,21 @@ def cli():
         print(connected_list)
         cli()
     elif user_in == 3:
-        pass # call function to boradcast message to all connected clients except the sender
-        ## option can also be removed and implemented seperateky in the client
+        pass 
+        # print contents of list containing messages sent across the network
+        cli()
     elif user_in == 4:
-        print("Whatever Information about the server, purpose, it's author and tools used")
+        print("""
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    @                                          @
+    @ Server: NEXUS SERVER                     @
+    @ Purpose: Client-server communication     @
+    @ Protocol: TCP                            @
+    @ Language: Python                         @
+    @ Libraries: socket, threading             @
+    @                                          @
+    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+        """)
         cli()
     elif user_in == 5:
         close()
