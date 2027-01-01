@@ -130,14 +130,7 @@ def cli():
 
 cli()
 
-
-
 """
-working options 0, 
-"""
-
-
-"""
-# Enable SO_REUSEADDR before binding
+# NOTE: Enable SO_REUSEADDR before binding to reuse port without waiting for reuse time
 server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
 """
